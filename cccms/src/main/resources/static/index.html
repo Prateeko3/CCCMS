@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCCMS - Courier Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .sidebar-user {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 13px;
+            border-left: 4px solid #007bff;
+        }
+        .user-name { font-weight: 600; color: #333; margin-bottom: 4px; }
+        .user-role { color: #666; font-size: 12px; display: inline-block; background: #e7f3ff; padding: 2px 8px; border-radius: 4px; }
+        .logout-btn {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .logout-btn:hover { background: #c82333; }
+        nav ul li { display: none; }
+        nav ul li[data-role] { display: block; }
+    </style>
+</head>
+<body>
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h2>CCCMS</h2>
+            <p>Courier Management</p>
+            <div class="sidebar-user">
+                <div class="user-name" id="userName">User</div>
+                <div class="user-role" id="userRole">ROLE_USER</div>
+                <button class="logout-btn" onclick="API.logout()">Logout</button>
+            </div>
+        </div>
+        <ul>
+            <li data-role="*"><a href="#" data-section="dashboard" class="nav-link active">📊 Dashboard</a></li>
+            
+            <li data-role="USER,CLERK,MANAGER,ADMIN"><a href="#" data-section="consignments" class="nav-link">📦 Consignments</a></li>
+            
+            <!-- CLERK / MANAGER: Manage operations -->
+            <li data-role="MANAGER,ADMIN"><a href="#" data-section="branches" class="nav-link">🏢 Branches</a></li>
+            <li data-role="MANAGER,ADMIN"><a href="#" data-section="trucks" class="nav-link">🚚 Trucks</a></li>
+            <li data-role="CLERK,MANAGER,ADMIN"><a href="#" data-section="dispatch" class="nav-link">🚀 Dispatch</a></li>
+            
+            <!-- ADMIN: Full system management -->
+            <li data-role="ADMIN"><a href="#" data-section="employees" class="nav-link">👥 Employees</a></li>
+            <li data-role="ADMIN"><a href="#" data-section="payroll" class="nav-link">💰 Payroll</a></li>
+            <li data-role="ADMIN"><a href="#" data-section="finance" class="nav-link">📈 Finance</a></li>
+            <li data-role="ADMIN"><a href="#" data-section="reports" class="nav-link">📋 Reports</a></li>
+        </ul>
+    </nav>
+
+    <main id="content">
+        <div class="loading-spinner">Loading...</div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modal-confirm" class="btn btn-danger">Confirm</button>
+                <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/branches.js"></script>
+    <script src="js/consignments.js"></script>
+    <script src="js/trucks.js"></script>
+    <script src="js/dispatch.js"></script>
+    <script src="js/employees.js"></script>
+    <script src="js/payroll.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

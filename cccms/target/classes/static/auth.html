@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCCMS - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        :root {
+            --auth-primary: #0f766e;
+            --auth-primary-dark: #115e59;
+            --auth-accent: #f97316;
+            --auth-ink: #1f2937;
+            --auth-muted: #667085;
+            --auth-glass: rgba(255, 252, 248, 0.78);
+            --auth-border: rgba(255, 255, 255, 0.55);
+            --auth-shadow: 0 30px 80px rgba(15, 23, 42, 0.18);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            font-family: "Avenir Next", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.22), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.2), transparent 22%),
+                linear-gradient(140deg, #f7efe4 0%, #efe3d2 38%, #eef6f5 100%);
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(10px);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 260px;
+            height: 260px;
+            top: -60px;
+            left: -60px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.35), transparent 70%);
+        }
+
+        body::after {
+            width: 320px;
+            height: 320px;
+            right: -90px;
+            bottom: -100px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.3), transparent 70%);
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 1180px;
+            display: grid;
+            grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 0.95fr);
+            background: rgba(255, 255, 255, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 32px;
+            box-shadow: var(--auth-shadow);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+        }
+
+        .auth-showcase {
+            position: relative;
+            padding: 42px;
+            color: #f8fafc;
+            background:
+                linear-gradient(160deg, rgba(15, 118, 110, 0.94), rgba(17, 94, 89, 0.92) 52%, rgba(249, 115, 22, 0.88)),
+                radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 30%);
+        }
+
+        .auth-showcase::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            bottom: -70px;
+            width: 220px;
+            height: 220px;
+            border-radius: 36px;
+            transform: rotate(22deg);
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.22);
+        }
+
+        .brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .auth-showcase h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 0.98;
+            letter-spacing: -0.06em;
+            margin-bottom: 16px;
+            max-width: 520px;
+        }
+
+        .auth-showcase p {
+            max-width: 520px;
+            color: rgba(248, 250, 252, 0.82);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .showcase-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 22px;
+            padding: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .showcase-card strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .showcase-card span {
+            display: block;
+            color: rgba(248, 250, 252, 0.78);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .showcase-metrics {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .metric-pill {
+            padding: 12px 14px;
+            border-radius: 18px;
+            background: rgba(8, 47, 73, 0.18);
+            border: 1px solid rgba(255,255,255,0.14);
+            min-width: 122px;
+        }
+
+        .metric-pill strong {
+            display: block;
+            font-size: 22px;
+            letter-spacing: -0.05em;
+            margin-bottom: 4px;
+        }
+
+        .metric-pill span {
+            font-size: 12px;
+            color: rgba(248, 250, 252, 0.74);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .auth-panel {
+            padding: 34px;
+            background: var(--auth-glass);
+        }
+
+        .panel-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .panel-topline h2 {
+            margin: 0;
+            color: var(--auth-ink);
+            font-size: 28px;
+            letter-spacing: -0.05em;
+        }
+
+        .panel-topline p {
+            margin: 6px 0 0;
+            color: var(--auth-muted);
+            font-size: 14px;
+        }
+
+        .auth-badge {
+            padding: 9px 12px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.08);
+            color: var(--auth-primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .message {
+            padding: 14px 16px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        .message.success {
+            background: rgba(22, 163, 74, 0.14);
+            color: #166534;
+            border: 1px solid rgba(22, 163, 74, 0.18);
+        }
+
+        .message.error {
+            background: rgba(220, 38, 38, 0.12);
+            color: #991b1b;
+            border: 1px solid rgba(220, 38, 38, 0.14);
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 6px;
+            background: rgba(255,255,255,0.68);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 999px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 14px;
+            background: transparent;
+            color: var(--auth-muted);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.24s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--auth-primary), #14b8a6);
+            color: #fff;
+            box-shadow: 0 12px 24px rgba(15, 118, 110, 0.2);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .section-intro {
+            margin-bottom: 18px;
+        }
+
+        .section-intro h3 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            letter-spacing: -0.04em;
+            color: var(--auth-ink);
+        }
+
+        .section-intro p {
+            margin: 0;
+            color: var(--auth-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475467;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 18px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: all 0.24s ease;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--auth-ink);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: rgba(15, 118, 110, 0.55);
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .input-row {
+            position: relative;
+        }
+
+        .input-row input {
+            padding-right: 96px;
+        }
+
+        .ghost-action {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: rgba(15, 118, 110, 0.08);
+            color: var(--auth-primary-dark);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 18px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+            margin-top: 8px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--auth-primary), #14b8a6);
+            color: #fff;
+            box-shadow: 0 16px 28px rgba(15, 118, 110, 0.2);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+            box-shadow: 0 16px 28px rgba(22, 163, 74, 0.2);
+        }
+
+        .primary-btn:hover,
+        .secondary-btn:hover,
+        .ghost-action:hover {
+            transform: translateY(-1px);
+        }
+
+        .utility-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            color: var(--auth-muted);
+            font-size: 13px;
+        }
+
+        .mini-note,
+        .role-card,
+        .demo-box {
+            border-radius: 22px;
+            padding: 16px 18px;
+            margin-top: 16px;
+        }
+
+        .demo-box {
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.12);
+            color: var(--auth-primary-dark);
+        }
+
+        .demo-box code {
+            background: rgba(255,255,255,0.75);
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .mini-note {
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid rgba(249, 115, 22, 0.14);
+            color: #9a3412;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .roles-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .role-card {
+            background: rgba(255,255,255,0.82);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .role-card strong {
+            display: block;
+            color: var(--auth-ink);
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .role-card span {
+            display: block;
+            color: var(--auth-muted);
+            line-height: 1.55;
+            font-size: 13px;
+        }
+
+        .workflow {
+            margin-top: 16px;
+            padding-left: 18px;
+            color: var(--auth-muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .user-info {
+            text-align: center;
+            margin-top: 10px;
+            padding: 22px;
+            background: rgba(255,255,255,0.72);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 26px;
+            display: none;
+        }
+
+        .user-info.show {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.08);
+            color: var(--auth-primary-dark);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .user-info p {
+            margin: 6px 0;
+            color: var(--auth-muted);
+        }
+
+        .action-stack {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .hint-link {
+            color: var(--auth-primary);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 980px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-showcase {
+                padding: 30px 26px;
+            }
+
+            .auth-panel {
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+
+            .auth-showcase,
+            .auth-panel {
+                padding: 22px 18px;
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                grid-template-columns: 1fr;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-shell">
+        <section class="auth-showcase">
+            <div class="brand-tag">Courier Control Center</div>
+            <h1>Move bookings, branches, trucks, and teams through one polished portal.</h1>
+            <p>
+                CCCMS brings courier booking, dispatch coordination, branch operations, payroll, and finance
+                into a single system. Sign in to manage the network or register a customer account to track and
+                book consignments.
+            </p>
+
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <strong>Role-Based Access</strong>
+                    <span>Admins, managers, clerks, drivers, and customers all land in the right workflow.</span>
+                </div>
+                <div class="showcase-card">
+                    <strong>Consignment Lifecycle</strong>
+                    <span>Book, estimate, dispatch, track, and deliver shipments with clear status transitions.</span>
+                </div>
+                <div class="showcase-card">
+                    <strong>Branch & Fleet Control</strong>
+                    <span>Track branches, route distances, trucks, dispatch manifests, and operational readiness.</span>
+                </div>
+                <div class="showcase-card">
+                    <strong>Business Reporting</strong>
+                    <span>Support payroll, finance, and summary reporting from the same connected system.</span>
+                </div>
+            </div>
+
+            <div class="showcase-metrics">
+                <div class="metric-pill">
+                    <strong>5</strong>
+                    <span>Role Types</span>
+                </div>
+                <div class="metric-pill">
+                    <strong>24/7</strong>
+                    <span>Tracking Flow</span>
+                </div>
+                <div class="metric-pill">
+                    <strong>1</strong>
+                    <span>Unified System</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="panel-topline">
+                <div>
+                    <h2>Welcome to CCCMS</h2>
+                    <p>Secure sign-in for operations staff and customers.</p>
+                </div>
+                <div class="auth-badge">Live Access</div>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login', this)">Login</button>
+                <button class="tab-btn" onclick="switchTab('register', this)">Register</button>
+                <button class="tab-btn" onclick="switchTab('roles', this)">Roles</button>
+            </div>
+
+            <div id="login" class="form-section active">
+                <div class="section-intro">
+                    <h3>Sign in</h3>
+                    <p>Use your username and password to enter the dashboard assigned to your role.</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-row">
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                            <button type="button" class="ghost-action" onclick="togglePassword('login-password', this)">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Enter Dashboard</button>
+                </form>
+
+                <div class="utility-row">
+                    <span>Need a customer account? Register below.</span>
+                    <span class="hint-link" onclick="switchTab('register', document.querySelectorAll('.tab-btn')[1])">Create one</span>
+                </div>
+
+                <div class="demo-box">
+                    <strong>Demo admin credentials</strong><br>
+                    Username: <code>admin</code>
+                    &nbsp; Password: <code>admin</code>
+                </div>
+            </div>
+
+            <div id="register" class="form-section">
+                <div class="section-intro">
+                    <h3>Create customer account</h3>
+                    <p>Customer registration is limited to `ROLE_USER` so shipment booking and tracking stay separate from employee access.</p>
+                </div>
+
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-row">
+                            <input type="password" id="reg-password" placeholder="Create a password" required>
+                            <button type="button" class="ghost-action" onclick="togglePassword('reg-password', this)">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Create Account</button>
+                </form>
+
+                <div class="mini-note">
+                    As a customer, you can book consignments, estimate charges, and track shipment status.
+                    Employee accounts for Admin, Manager, Clerk, and Driver are created internally by authorized staff.
+                </div>
+            </div>
+
+            <div id="roles" class="form-section">
+                <div class="section-intro">
+                    <h3>Role structure</h3>
+                    <p>The system uses role-based access control so each user sees only the modules relevant to their responsibilities.</p>
+                </div>
+
+                <ol class="workflow">
+                    <li>Admin creates an employee profile for the branch team.</li>
+                    <li>Credentials are generated automatically for the new employee.</li>
+                    <li>The employee logs in using the provided username and password.</li>
+                    <li>The assigned role controls what they can access inside CCCMS.</li>
+                </ol>
+
+                <div class="roles-grid">
+                    <div class="role-card">
+                        <strong>Admin · ROLE_ADMIN</strong>
+                        <span>Creates managers, oversees employees, and controls the full system.</span>
+                    </div>
+                    <div class="role-card">
+                        <strong>Manager · ROLE_MANAGER</strong>
+                        <span>Supervises branch operations, creates clerks and drivers, and reviews reports.</span>
+                    </div>
+                    <div class="role-card">
+                        <strong>Clerk · ROLE_CLERK</strong>
+                        <span>Handles consignments, dispatch workflows, and can onboard drivers.</span>
+                    </div>
+                    <div class="role-card">
+                        <strong>Driver · ROLE_DRIVER</strong>
+                        <span>Participates in delivery workflows and transport-side operational access.</span>
+                    </div>
+                    <div class="role-card">
+                        <strong>User · ROLE_USER</strong>
+                        <span>Books shipments, estimates charges, and tracks consignment status.</span>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    Default admin account: <code>admin</code> / <code>admin</code>
+                </div>
+            </div>
+
+            <div id="userInfo" class="user-info">
+                <div class="user-pill">Authenticated Session</div>
+                <p><strong>Logged in as</strong></p>
+                <p id="currentUser"></p>
+                <div class="action-stack">
+                    <button onclick="goToApp()" class="primary-btn">Go to Dashboard</button>
+                    <button onclick="logout()" class="secondary-btn">Logout</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            if (API && API.isLoggedIn()) {
+                showUserInfo();
+                return;
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('login') === 'required') {
+                showMessage('Please login to continue.', 'error');
+            }
+        });
+
+        const API = {
+            _getHeaders() {
+                const headers = { 'Content-Type': 'application/json' };
+                const token = localStorage.getItem('jwt_token');
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+                return headers;
+            },
+
+            async login(username, password) {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(typeof data === 'string' ? data : (data.message || data.error || 'Login failed'));
+                }
+                localStorage.setItem('jwt_token', data.token);
+                return data;
+            },
+
+            async register(username, password, role = 'ROLE_USER') {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, role })
+                });
+                const data = await res.text();
+                if (!res.ok) throw new Error(data || 'Register failed');
+                return data;
+            },
+
+            logout() {
+                localStorage.removeItem('jwt_token');
+            },
+
+            isLoggedIn() {
+                return !!localStorage.getItem('jwt_token');
+            }
+        };
+
+        function switchTab(tab, button) {
+            document.querySelectorAll('.form-section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(tabButton => tabButton.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            if (button) button.classList.add('active');
+            clearMessage();
+        }
+
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            button.textContent = isPassword ? 'Hide' : 'Show';
+        }
+
+        function showMessage(text, type) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = `message ${type} show`;
+            setTimeout(() => msg.classList.remove('show'), 5000);
+        }
+
+        function clearMessage() {
+            document.getElementById('message').classList.remove('show');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                showMessage('Please enter username and password.', 'error');
+                return;
+            }
+
+            try {
+                await API.login(username, password);
+                showMessage('Login successful. Preparing your workspace...', 'success');
+                setTimeout(showUserInfo, 500);
+            } catch (err) {
+                showMessage(err.message, 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!username || username.length < 3) {
+                showMessage('Username must be at least 3 characters.', 'error');
+                return;
+            }
+
+            if (!password || password.length < 4) {
+                showMessage('Password must be at least 4 characters.', 'error');
+                return;
+            }
+
+            try {
+                await API.register(username, password, 'ROLE_USER');
+                showMessage('Registration successful. You can now login as a customer.', 'success');
+                document.getElementById('reg-username').value = '';
+                document.getElementById('reg-password').value = '';
+                const loginBtn = document.querySelectorAll('.tab-btn')[0];
+                setTimeout(() => switchTab('login', loginBtn), 1400);
+            } catch (err) {
+                showMessage(err.message, 'error');
+            }
+        }
+
+        function decodeToken(token) {
+            try {
+                const parts = token.split('.');
+                if (parts.length !== 3) return null;
+                const normalized = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                const padded = normalized.padEnd(normalized.length + ((4 - normalized.length % 4) % 4), '=');
+                return JSON.parse(atob(padded));
+            } catch {
+                return null;
+            }
+        }
+
+        function showUserInfo() {
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+                section.style.display = 'none';
+            });
+            document.querySelector('.tabs').style.display = 'none';
+
+            const token = localStorage.getItem('jwt_token');
+            const payload = decodeToken(token);
+            document.getElementById('currentUser').textContent = payload?.sub || 'User';
+            document.getElementById('userInfo').classList.add('show');
+        }
+
+        function logout() {
+            API.logout();
+            location.reload();
+        }
+
+        function goToApp() {
+            window.location.href = '/index.html';
+        }
+    </script>
+</body>
+</html>

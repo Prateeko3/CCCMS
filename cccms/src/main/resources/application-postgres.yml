@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: CCCMS
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cccmsdb
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: root
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+# ===== Courier Rates (Configurable for resale) =====
+courier:
+  rates:
+    base-rate-per-cubic-meter: 5000.0
+    base-distance-km: 500.0
+    distance-surcharge-percent: 10.0
+    extra-distance-step-km: 100.0
+    base-weight-per-cubic-meter: 100.0
+    weight-surcharge-percent: 10.0
+    extra-weight-step-kg: 20.0
+    small-article-rate-per100-grams: 50.0
+    auto-dispatch-volume-threshold: 500.0
+    max-waiting-days: 3
+    min-truck-load-factor: 80.0
+
+  scheduler:
+    auto-dispatch-interval-ms: 1800000   # 30 minutes
+    forwarding-interval-ms: 3600000      # 1 hour
+
+# JWT security settings
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-use-a-secure-random-value}
+    expiration-ms: 3600000 # 1 hour
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.cccms: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

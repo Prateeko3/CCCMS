@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cccms-postgres
+    environment:
+      POSTGRES_DB: cccmsdb
+      POSTGRES_USER: cccmsuser
+      POSTGRES_PASSWORD: cccmspass123
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - cccms-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cccmsuser -d cccmsdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  cccms-network:
+    driver: bridge

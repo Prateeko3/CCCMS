@@ -1,0 +1,85 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: CCCMS
+
+  # Using MySQL database for persistent storage
+  datasource:
+    url: jdbc:mysql://localhost:3306/cccmsdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # Email Configuration
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# ===== Courier Rates (Configurable for resale) =====
+courier:
+  rates:
+    base-rate-per-cubic-meter: 5000.0
+    base-distance-km: 500.0
+    distance-surcharge-percent: 10.0
+    extra-distance-step-km: 100.0
+    base-weight-per-cubic-meter: 100.0
+    weight-surcharge-percent: 10.0
+    extra-weight-step-kg: 20.0
+    small-article-rate-per100-grams: 50.0
+    auto-dispatch-volume-threshold: 500.0
+    max-waiting-days: 3
+    min-truck-load-factor: 80.0
+
+  scheduler:
+    auto-dispatch-interval-ms: 1800000   # 30 minutes
+    forwarding-interval-ms: 3600000      # 1 hour
+
+  # Notifications
+  notification:
+    email:
+      enabled: ${NOTIFICATION_EMAIL_ENABLED:false}
+      from: ${NOTIFICATION_EMAIL_FROM:noreply@cccms.com}
+    sms:
+      enabled: ${NOTIFICATION_SMS_ENABLED:false}
+
+# ===== Twilio Configuration (for SMS) =====
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:}
+  auth-token: ${TWILIO_AUTH_TOKEN:}
+  phone-number: ${TWILIO_PHONE_NUMBER:}
+
+# ===== Swagger/OpenAPI Configuration =====
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  show-actuator: false
+
+# JWT security settings (used by the security components)
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-use-a-secure-random-value}
+    expiration-ms: 3600000 # 1 hour
